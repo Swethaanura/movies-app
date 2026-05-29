@@ -24,6 +24,15 @@ export const getMovies = createAsyncThunk("movies/fetchMovie", async () => {
   }
 })
 
+export const addMovie = createAsyncThunk("movies/addMovie", async (newMovie) => {
+  try {
+    const response = await movieApi.post(movieRequests.addMovie, newMovie)
+    return response.data
+  } catch(error) {
+    return error.response.data
+  }
+})
+
 const movieSlice = createSlice({
   name: "movies",
   initialState, // initialState: initialState
@@ -64,6 +73,9 @@ const movieSlice = createSlice({
       console.log(action)
       state.movies = action.payload.movies
       state.status = "success"
+    })
+    .addCase(addMovie.fulfilled, (state, action) => {
+      state.movies["Top Rated"].push(action.payload)
     })
   }
 })
